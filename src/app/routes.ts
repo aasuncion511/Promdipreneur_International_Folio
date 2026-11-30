@@ -82,7 +82,7 @@ export const pages: PageRoute[] = [
     path: '/services',
     label: 'Ways to work',
     title: `Ways to work together | ${SUFFIX}`,
-    description: 'Process and CRM mapping, defined implementation projects, part-time systems support and agency delivery support.',
+    description: 'Process and CRM mapping, defined implementation projects, websites and funnels, part-time systems support and agency delivery support.',
     icon: Stack,
     group: 'menu',
     section: 'services',

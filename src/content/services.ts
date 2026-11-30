@@ -17,7 +17,7 @@ export const servicesSection = {
   titleBold: 'Stay if it helps.',
   explore: 'See related work',
   /** The Work chapter each card opens, by service id. */
-  work: { map: 'fresh-start', build: 'payroll', support: 'digital-store', agency: 'cleaning-kits' } as Record<string, string>,
+  work: { map: 'fresh-start', build: 'payroll', web: 'socri', support: 'digital-store', agency: 'cleaning-kits' } as Record<string, string>,
 }
 
 export const services: Service[] = [
@@ -36,6 +36,14 @@ export const services: Service[] = [
     outcome: 'A working system',
     bullets: ['Written scope and acceptance checklist up front', 'Built in the tools you already pay for where possible', 'Documentation and a walkthrough for your staff'],
     tools: [tools.ghl, tools.appsScript, tools.codex],
+  },
+  {
+    id: 'web',
+    title: 'Websites and Funnels',
+    summary: 'A website or sales funnel that does a job: explains the offer, answers what buyers ask, and sends every inquiry, booking or sale straight into your CRM.',
+    outcome: 'A working front door',
+    bullets: ['Business websites and landing pages, built phone-first', 'Sales funnels with checkout, booking or lead forms', 'Connected to your CRM, calendar and follow-up'],
+    tools: [tools.ghl, tools.netlify, tools.claudeCode],
   },
   {
     id: 'support',

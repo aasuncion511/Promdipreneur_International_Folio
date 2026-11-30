@@ -5,7 +5,7 @@ export const faqs = {
   whatYouBuild: {
     question: 'What kind of projects do you take on?',
     answer:
-      'Defined implementation work: CRM pipelines and follow-up in GoHighLevel, customer journeys from inquiry to payment, and operating tools in Google Sheets and Apps Script. I also support agencies with scoped delivery, and stay on part-time when a running system needs improving.',
+      'Defined implementation work: CRM pipelines and follow-up in GoHighLevel, customer journeys from inquiry to payment, websites and sales funnels, and operating tools in Google Sheets and Apps Script. I also support agencies with scoped delivery, and stay on part-time when a running system needs improving.',
   },
   timeZones: {
     question: 'I’m in the US or Australia. How do we work across time zones?',
