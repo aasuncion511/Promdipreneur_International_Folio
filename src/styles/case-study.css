@@ -1,0 +1,242 @@
+/* ============================================
+   CASE STUDY - one project inside the Projects dialog's mac window.
+   Same object language as the rest of the site: paper cards, hairline
+   borders, the green accent for numbers and labels.
+   ============================================ */
+.cs {
+  display: grid;
+  gap: clamp(22px, 3.4vh, 36px);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(22px, 4vh, 44px) clamp(18px, 3.2vw, 48px) 0;
+  color: var(--navy);
+}
+
+.cs__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cs__code { color: var(--orange-ink); font-weight: 700; }
+.cs__pill {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(117, 64, 0, 0.1);
+  color: #754000;
+  letter-spacing: 0.08em;
+}
+[data-theme='dark'] .cs__pill { background: rgba(230, 170, 90, 0.14); color: #F0C27A; }
+
+.cs__title {
+  margin: 10px 0 0;
+  font-size: clamp(26px, 2.6vw, 44px);
+  font-weight: 700;
+  letter-spacing: var(--ls-display);
+  line-height: 1.08;
+}
+.cs__lede {
+  max-width: 70ch;
+  margin: 12px 0 0;
+  font-size: clamp(15px, 1.05vw, 18px);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.cs__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cs__stack li {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.cs__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.cs__link,
+.cs__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--navy);
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.cs__link svg,
+.cs__cta svg { color: var(--orange); }
+.cs__link:hover,
+.cs__cta:hover { transform: translateY(-2px); }
+
+.cs__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  overflow: hidden;
+}
+.cs__block { padding: clamp(18px, 2vw, 26px); min-width: 0; }
+.cs__block + .cs__block { border-left: 1px solid var(--line); }
+.cs__block p,
+.cs__matters {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.cs__matters { max-width: 80ch; }
+
+.cs__h {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cs__h span { color: var(--orange-ink); }
+
+.cs__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.cs__list--check { padding: 0; list-style: none; }
+.cs__list--check li { position: relative; padding-left: 22px; }
+.cs__list--check li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.45em;
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid var(--orange);
+  border-bottom: 2px solid var(--orange);
+  transform: rotate(-45deg);
+}
+
+.cs__flow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs__flow li {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.cs__flow li[data-by='system'] { background: rgba(24, 185, 87, 0.08); border-color: rgba(24, 185, 87, 0.28); }
+.cs__flow b { color: var(--navy); font-size: 14.5px; font-weight: 600; }
+.cs__flow-n { color: var(--orange-ink); font-weight: 700; font-size: 12px; }
+.cs__flow-by { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+.cs__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs__metrics li {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.cs__metrics b { font-size: 28px; letter-spacing: -0.02em; }
+.cs__metrics span { font-size: 14px; font-weight: 500; }
+.cs__metrics small { font-size: 12.5px; color: var(--muted); }
+.cs__source { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+.cs__shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs__shot { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.cs__shot a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
+.cs__shot img { display: block; width: 100%; height: auto; transition: transform var(--dur-med) var(--ease-out); }
+.cs__shot a:hover img { transform: scale(1.015); }
+.cs__shot p { margin: 0; font-size: 14px; line-height: 1.5; }
+.cs__scope {
+  justify-self: start;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--tint-strong);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cs__scope[data-scope='Live public page'] { background: rgba(24, 185, 87, 0.14); color: var(--orange-ink); }
+
+.cs__notes {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 16px 18px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 16px;
+  list-style: none;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.cs__demo-skeleton { height: 420px; border-radius: 18px; background: var(--tint); }
+
+.cs__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0 clamp(8px, 2vh, 16px);
+  border-top: 1px solid var(--line);
+}
+.cs__foot p { margin: 0; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .cs__grid { grid-template-columns: minmax(0, 1fr); }
+  .cs__block + .cs__block { border-left: 0; border-top: 1px solid var(--line); }
+  .cs__flow { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
+  .cs__shots { grid-template-columns: minmax(0, 1fr); }
+}

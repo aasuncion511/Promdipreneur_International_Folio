@@ -1,6 +1,6 @@
-# Netlify: build the static site, serve every unknown path as the app (SPA fallback), and send the same
-# security headers as deploy/headers.conf (the source of truth, verified by scripts/audit/csp-harness.mjs).
-# If the inline theme script in index.html changes, run `npm run csp:check` and update the hash in BOTH files.
+# Netlify: build the static site, serve every unknown path as the app (SPA fallback), and send
+# security headers. If the inline theme script in index.html changes, recompute its sha256 and
+# update the hash in the Content-Security-Policy below, or the theme will not load before paint.
 
 [build]
   command = "npm run build"
@@ -9,15 +9,20 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# The old address forwards permanently to the new one, keeping any path (old shared links keep working).
-# Only takes effect once international.promdipreneur.com is added to this Netlify project as a domain alias.
+# The old address forwards permanently to the new one, keeping any path.
 [[redirects]]
   from = "https://international.promdipreneur.com/*"
   to = "https://portfolio.promdipreneur.com/:splat"
   status = 301
   force = true
 
-# Real files win; any other path (/work/payroll, /contact, ...) is served the app, which routes it.
+# Case-study links shared from the previous version of the site open the Projects page.
+[[redirects]]
+  from = "/work/*"
+  to = "/projects"
+  status = 301
+
+# Real files win; any other path (/projects, /clients, ...) is served the app, which routes it.
 [[redirects]]
   from = "/*"
   to = "/index.html"
@@ -26,22 +31,18 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'none'; script-src 'self' 'sha256-xlb+6aoL0gif5jjNS8BGXIl/wpXiwv2mHThEQE021E8='; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'none'; script-src 'self' 'sha256-ml8qiVitMGnPdDV2SEbMaxU8Ard6afqbi3yrjpZmQz4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self'; frame-src 'self'; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self' mailto:; frame-ancestors 'self'; upgrade-insecure-requests"
     Strict-Transport-Security = "max-age=31536000"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Cross-Origin-Opener-Policy = "same-origin"
-    X-Frame-Options = "DENY"
+    # The page carousel shows the captured pages in a same-origin frame.
+    X-Frame-Options = "SAMEORIGIN"
 
 # Hashed build files and fonts never change under the same name.
 [[headers]]
   for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-  for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
@@ -51,6 +52,12 @@
   [headers.values]
     Cache-Control = "public, max-age=86400"
 
+[[headers]]
+  for = "/samples/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# Says which commit is live; never cached.
 [[headers]]
   for = "/version.json"
   [headers.values]

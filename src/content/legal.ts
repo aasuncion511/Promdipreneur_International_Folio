@@ -9,10 +9,10 @@ export type LegalDoc = {
   sections: LegalSection[]
 }
 
-/** What this site actually stores and loads. Keep in sync with src/lib/storage.ts. */
+/** What this site actually stores and loads. Keep in sync with src/lib/theme.ts, a11y.ts and perf.ts. */
 export const privacyPolicy: LegalDoc = {
   title: 'Privacy Policy',
-  updated: 'October 24, 2026',
+  updated: 'November 19, 2026',
   intro: `This policy covers the portfolio of ${site.name}, trading as ${site.brand}. It is a plain description of how the site works, not legal advice.`,
   sections: [
     {
@@ -24,7 +24,7 @@ export const privacyPolicy: LegalDoc = {
     },
     {
       heading: 'What your browser stores',
-      paragraphs: ['Your theme choice and whether the sidebar is collapsed, in your browser’s local storage. Nothing else.'],
+      paragraphs: ['Your theme choice, your accessibility settings (such as reduced motion) and the animation quality level your device can handle, in your browser’s local storage. Nothing else.'],
     },
     {
       heading: 'Booking',
@@ -43,7 +43,7 @@ export const privacyPolicy: LegalDoc = {
 
 export const termsOfService: LegalDoc = {
   title: 'Terms of Service',
-  updated: 'October 24, 2026',
+  updated: 'November 19, 2026',
   intro: `These terms cover your use of this portfolio site, run by ${site.name} trading as ${site.brand}. They are a plain description, not legal advice.`,
   sections: [
     {
@@ -62,7 +62,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       heading: 'Template credit',
-      paragraphs: ['This site is built on the BrewedOps Portfolio Template V2 under its license for an owner’s own portfolio.'],
+      paragraphs: ['This site is built on the BrewedOps Portfolio Template under its license for an owner’s own portfolio. The contour background’s simplex noise is by Ashima Arts and Ian McEwan (MIT).'],
     },
     {
       heading: 'Contact',

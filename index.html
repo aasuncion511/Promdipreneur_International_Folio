@@ -1,39 +1,57 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- viewport-fit=cover: without it every env(safe-area-inset-*) the phone
+         shell pads with is 0. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <!-- data-static-meta: for crawlers that do not run JS. main.tsx removes them on boot so each route owns one title + description.
-         Keep this head in step with content/site.ts and the Home entry in src/app/routes.ts. -->
-    <title data-static-meta>Allan Asuncion | Business Systems &amp; Automation Implementer</title>
-    <meta data-static-meta name="description" content="20+ years running sales, operations and supply businesses. I map how your work really moves, then build the CRM, workflows and automation around it." />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/images/brand/promdipreneur-logo-480.webp" as="image" fetchpriority="high" />
-    <meta name="theme-color" content="#F7F7F3" />
 
+    <title>Allan Asuncion | Business Systems &amp; Automation Implementer</title>
+    <meta name="description" content="20+ years running sales, operations and supply businesses. I map how your work really moves, then build the CRM, workflows and automation around it." />
+    <meta name="author" content="Allan Asuncion" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <!-- The browser bar takes the page colour (--cream per theme); the inline
+         theme script below and lib/theme.ts keep it in step with the toggle.
+         Literal hex here only because this runs before any stylesheet loads. -->
+    <meta name="theme-color" content="#F7F7F3" />
+    <link rel="canonical" href="https://portfolio.promdipreneur.com/" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- The rail avatar is above the fold on every desktop route. Keep this in
+         sync with profile.avatarSrc in src/data/profile.ts. -->
+    <link rel="preload" as="image" href="/images/profile/allan-2017-448.webp" fetchpriority="high" media="(min-width: 1100px)" />
+
+    <!-- Open Graph / social share. og:image must be an absolute URL once you deploy. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Allan Asuncion - PromdiPreneur Digital Solutions" />
-    <meta property="og:url" content="https://portfolio.promdipreneur.com/" />
     <meta property="og:title" content="Allan Asuncion | Business Systems &amp; Automation Implementer" />
     <meta property="og:description" content="20+ years running sales, operations and supply businesses. I map how your work really moves, then build the CRM, workflows and automation around it." />
+    <meta property="og:url" content="https://portfolio.promdipreneur.com/" />
     <meta property="og:image" content="https://portfolio.promdipreneur.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Allan Asuncion, Business Systems and Automation Implementer, PromdiPreneur" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://portfolio.promdipreneur.com/og-image.png" />
 
-    <!-- Light (cream) by default; a saved dark pick is applied before first paint, so it never flashes light first.
-         Mirrors src/lib/theme.ts. The deploy CSP allows this script by hash: after any edit run npm run csp:check. -->
+    <!-- Theme before first paint: no flash of the wrong palette. Default is
+         light; dark is the visitor's opt-in, persisted in localStorage. -->
     <script>
-      try {
-        if (localStorage.getItem('pv2-theme') === 'dark') {
-          document.documentElement.dataset.theme = 'dark'
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0B1610')
+      (function () {
+        try {
+          document.documentElement.dataset.theme =
+            localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
         }
-      } catch (e) {}
+        if (document.documentElement.dataset.theme === 'dark') {
+          var bar = document.querySelector('meta[name="theme-color"]');
+          if (bar) bar.setAttribute('content', '#07110C');
+        }
+      })();
     </script>
   </head>
   <body>

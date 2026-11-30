@@ -1,8 +1,8 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  /** Analytics script URL. Unset = no analytics loads, whatever the visitor chose. */
-  readonly VITE_ANALYTICS_SRC?: string
+  readonly VITE_CONTACT_ENDPOINT?: string
+  readonly VITE_TURNSTILE_SITE_KEY: string
 }
 
 interface ImportMeta {

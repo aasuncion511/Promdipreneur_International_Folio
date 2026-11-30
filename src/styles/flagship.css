@@ -1,0 +1,139 @@
+/* ============================================
+   FLAGSHIP - Car Rental OS on the Showcase page: copy and a demo button,
+   a browser window over the real screens, and the screen tabs under it.
+   ============================================ */
+.flag {
+  display: grid;
+  gap: clamp(14px, 2vh, 22px);
+  padding: clamp(14px, 1.6vw, 24px);
+}
+.flag__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+.flag__copy { display: grid; gap: 6px; max-width: 760px; min-width: 0; }
+.flag__eyebrow {
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--orange-ink);
+}
+.flag__title {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--navy);
+}
+.flag__text { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.flag__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  background: var(--navy);
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.flag__cta svg { color: var(--orange); }
+.flag__cta:hover { transform: translateY(-2px); }
+
+.flag__window {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+.flag__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+.flag__dots { display: flex; gap: 6px; }
+.flag__dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+.flag__dots i:nth-child(1) { background: #ff5f57; }
+.flag__dots i:nth-child(2) { background: #febc2e; }
+.flag__dots i:nth-child(3) { background: #28c840; }
+.flag__url {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--tint);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.flag__url span { color: var(--orange-ink); font-weight: 500; }
+.flag__scope {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--tint-strong);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.flag__screen {
+  max-height: min(62vh, 640px);
+  overflow: hidden;
+  background: var(--paper);
+}
+.flag__screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: flag-in 360ms var(--ease-out) both;
+}
+@keyframes flag-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.flag__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.flag__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--navy);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.flag__tab svg { color: var(--orange); }
+.flag__tab:hover { transform: translateY(-1px); }
+.flag__tab.is-active { background: var(--navy); color: var(--cream); border-color: var(--navy); }
+.flag__note { margin: 0; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 720px) {
+  .flag__scope { display: none; }
+  .flag__cta { width: 100%; justify-content: center; }
+}
