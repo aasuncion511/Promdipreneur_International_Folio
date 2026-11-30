@@ -10,7 +10,7 @@ export const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replac
 export const site = {
   name: 'Allan Asuncion',
   fullName: 'Allan Jay D. Asuncion',
-  brand: 'PromdiPreneur Digital Solutions',
+  brand: 'PromdiPreneur Business & AI Solutions',
   tagline: 'From diskarte to systems.',
   /** The tagline for visitors who do not speak Filipino. */
   taglineMeaning: 'From getting by on improvisation to a process your team can follow.',
@@ -63,7 +63,7 @@ export const socials: SocialLink[] = [
 /** Off-site links the pages point at. */
 export const externalLinks = {
   store: 'https://shop.promdipreneur.com/products-list',
-  company: 'https://portfolio.promdipreneur.com',
+  company: 'https://promdipreneur.com',
 } as const
 
 export function mailtoHref(): string {
