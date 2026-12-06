@@ -26,7 +26,7 @@ export const site = {
   },
   /** The live address, no trailing slash. Canonical URLs, the sitemap and the JSON-LD use it. */
   url: 'https://portfolio.promdipreneur.com',
-  role: 'Business Systems & Automation Implementer',
+  role: 'Founder, PromdiPreneur Business & AI Solutions',
   email: 'allan@promdipreneur.com',
   emailSubject: 'Project inquiry from your portfolio',
   replyPromise: 'I reply within one business day (Philippine time).',
