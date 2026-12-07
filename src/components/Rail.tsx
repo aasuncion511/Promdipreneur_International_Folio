@@ -60,7 +60,7 @@ export default function Rail() {
           {profile.verifiedLabel ? <SealCheck size={19} weight="fill" aria-label={profile.verifiedLabel} /> : null}
         </h2>
         <p className="rail__handle">
-          {profile.handle}
+          {profile.role}
         </p>
 
         <div className="rail__actions">

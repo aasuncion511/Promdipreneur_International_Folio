@@ -27,7 +27,7 @@ export function HomeProfile() {
           {profile.verifiedLabel ? <SealCheck size={16} weight="fill" className="hprofile__verified" aria-label={profile.verifiedLabel} /> : null}
         </span>
         <span className="hprofile__handle">
-          {profile.handle} · {profile.role}
+          {profile.role}
         </span>
       </div>
       <QuickMenu className="hprofile__menu" />
