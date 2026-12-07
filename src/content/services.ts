@@ -34,7 +34,7 @@ export const services: Service[] = [
     title: 'Defined Implementation Project',
     summary: 'A fixed scope, built and handed over: a CRM pipeline, a follow-up system, an operations tool or a customer journey.',
     outcome: 'A working system',
-    bullets: ['Written scope and acceptance checklist up front', 'Built in the tools you already pay for where possible', 'Documentation and a walkthrough for your staff'],
+    bullets: ['Written scope and acceptance checklist up front', 'GoHighLevel setup, or a ready-made snapshot installed and fitted to your business', 'Documentation and a walkthrough for your staff'],
     tools: [tools.ghl, tools.appsScript, tools.codex],
   },
   {
@@ -58,7 +58,7 @@ export const services: Service[] = [
     title: 'Agency Delivery Support',
     summary: 'For agencies that sell GoHighLevel and systems work: I take defined builds off your team’s plate and deliver them to your standard.',
     outcome: 'More delivery capacity',
-    bullets: ['Funnels, pipelines, forms, calendars and workflows', 'Works inside your process and naming', 'Clear handoff notes for your account managers'],
+    bullets: ['Funnels, pipelines, forms, calendars and workflows', 'Reusable GoHighLevel snapshots for your client niches', 'Clear handoff notes for your account managers'],
     tools: [tools.ghl, tools.github, tools.chatgpt],
   },
 ]
