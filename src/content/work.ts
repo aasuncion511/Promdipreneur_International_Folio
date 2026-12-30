@@ -34,7 +34,7 @@ const SOCRI_URL = 'https://socriresort.com/'
 
 export const workPage = {
   eyebrow: 'Selected work',
-  titleThin: 'Six systems.',
+  titleThin: 'Seven systems.',
   titleBold: 'Open any of them.',
   lede: 'Each one starts with a business problem I know from the inside. Tap a project for the workflow, my role and the evidence you can check yourself.',
 }
@@ -542,6 +542,55 @@ export const workChapters: WorkChapter[] = [
       notes: [
         'Not live yet: automatic online payment acceptance is waiting on regulatory requirements for online payments. No results are claimed.',
         'Everything around it is live in P-09: the availability calendar, the booking form into the CRM and the Guest Folio quote.',
+      ],
+    },
+  },
+  {
+    id: 'aircon-care',
+    code: 'P-11',
+    kind: 'Own business · Live booking website',
+    title: 'CDO Aircon Care: Booking Website and Owner Panel',
+    line: 'Aircon cleaning and repair bookings for Fresh Start in Cagayan de Oro: request online, get a written quotation, pick a schedule, pay after the service.',
+    count: 4,
+    unit: 'step booking flow',
+    description:
+      'A booking website and owner panel for Fresh Start’s aircon cleaning and repair service in Cagayan de Oro, live at cdo-aircon-care.pages.dev. Request, written quotation, schedule, pay after the service.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Cloudflare Pages', 'Google Apps Script', 'Google Sheets', 'Google Calendar', 'Gmail'],
+    marks: [tools.appsScript, tools.sheets, tools.gmail],
+    tile: shot('aircon-hero', 'CDO Aircon Care booking website home page', 900),
+    items: [],
+    caseStudy: {
+      problem:
+        'Aircon jobs usually start in Messenger: “HM?”, a guessed price, a vague schedule and a downpayment request that makes customers suspect a scam. The owner then tracks quotes, schedules, technicians and payments across chats and memory, and past customers are never reminded to book their next cleaning.',
+      built: [
+        'A phone-first website in Bisaya and English: choose Cleaning, Repair or Not sure, pick the aircon type and number of units, or just send a picture.',
+        'A written quotation sent by Messenger, Viber, text or email, with a private link where the customer sees the price and picks an open schedule. No downpayment.',
+        'Confirmed bookings go on Google Calendar with a booking number and the technician’s name, so the customer knows who is coming.',
+        'Pay after the service by GCash or Maya: the customer enters the reference and uploads the proof from the same link, and the owner checks it before closing the job.',
+        'A password-protected owner panel: a “Do now” list, the next 7 days, quotation builder, technician job orders, rebooking for no-shows, money by month and a request-to-job funnel.',
+        'Cleaning-due reminders for past customers, so repeat bookings do not depend on the owner remembering.',
+      ],
+      role: ['Booking process and customer journey', 'Copy in Bisaya and English', 'Front-end build and Cloudflare deployment', 'Apps Script backend on Google Sheets, Calendar and Gmail', 'Owner panel and reminder rules'],
+      flow: [
+        { label: 'Request', note: 'Type and units, or a photo', by: 'person' },
+        { label: 'Quotation', note: 'Written price, private link', by: 'system' },
+        { label: 'Pick a schedule', note: 'Open slots only', by: 'person' },
+        { label: 'Confirmed', note: 'Calendar + technician name', by: 'system' },
+        { label: 'Pay after service', note: 'GCash or Maya, proof checked', by: 'person' },
+      ],
+      matters:
+        'Home-service customers in CDO worry about scams and surprise charges more than price. A written quote, no downpayment and the technician’s name before the visit answer those doubts, while the owner gets one list of what to do today instead of a chat history to dig through.',
+      evidence: [
+        evidence('aircon-hero', 900, 'Home: cleaning or repair, no downpayment, check a quotation', LIVE, 'CDO Aircon Care home page'),
+        evidence('aircon-steps', 700, 'Book first, pay after: the four steps and a sample quotation', LIVE, 'CDO Aircon Care four-step booking guide with a sample quotation'),
+        evidence('aircon-request', 900, 'The request form: service, aircon type and number of units', LIVE, 'CDO Aircon Care quotation request form'),
+        evidence('aircon-trust', 670, 'Trust section: price first, technician named, no downpayment', LIVE, 'CDO Aircon Care trust and contact section'),
+      ],
+      links: [{ label: 'Visit Live Website', href: 'https://cdo-aircon-care.pages.dev/', external: true }],
+      notes: [
+        'Launched 30 December 2026 for Fresh Start Cleaning Services, the company I run. Only test bookings so far, so no results are claimed.',
+        'Captures are from the deployed site files, rendered locally. The site’s own photos are labelled on the site as sample photos, not Fresh Start’s team or past jobs.',
+        'The owner panel holds customer data, so it is not shown here.',
       ],
     },
   },

@@ -37,7 +37,7 @@ export const site = {
   timeZone: 'Asia/Manila',
   timePlace: 'in the Philippines',
   /** Shown in the footer. Change it when the site gets a real update. */
-  updated: 'November 2026',
+  updated: 'December 2026',
   /** Allan's own portrait, square crops (sidebar, Experience, search data). */
   avatar: {
     small: asset('/images/profile/allan-2017-224.webp'),
