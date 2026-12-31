@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
     "typecheck": "tsc --noEmit",
-    "postbuild": "node scripts/write-version.mjs"
+    "postbuild": "node scripts/write-version.mjs",
+    "build:cloudflare": "npm run build && cp cloudflare/_headers cloudflare/_redirects dist/"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.1.0",

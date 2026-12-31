@@ -1,0 +1,3 @@
+# Cloudflare Pages: case-study links from the previous version open the Projects page.
+# Unknown paths fall back to index.html automatically (no 404.html), so the app routes them.
+/work/* /projects 301
